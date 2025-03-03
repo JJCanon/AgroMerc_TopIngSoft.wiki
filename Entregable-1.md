@@ -16,7 +16,7 @@ El alcance del proyecto incluye las siguientes actividades y entregables:
 * **Agricultores:**: Productores locales del Valle de Aburrá que utilizarán la plataforma para vender sus productos directamente a los consumidores.
 * **Consumidores:** Personas que buscan comprar productos agrícolas frescos y a precios justos.
 * **Equipo de Desarrollo:** Ingenieros de Software, diseñadores UX/UI y especialistas en base de datos que desarrollarán y mantendrán la plataforma.
-## Beneficios de la propuesta
+
 ## Beneficios de la propuesta
 
 * **Para los Agricultores:**
