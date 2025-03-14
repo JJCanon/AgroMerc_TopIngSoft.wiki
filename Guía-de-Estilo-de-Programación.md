@@ -1,1 +1,0 @@
-Defina o (i) una guía de estilo de codificación manual que usted se invente, o (ii) explique cómo se debe usar la guía elegida  en sus proyectos. 
