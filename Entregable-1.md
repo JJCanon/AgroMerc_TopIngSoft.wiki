@@ -200,5 +200,33 @@ fix: Corregir error en cálculo de impuestos
 docs: Actualizar documentación del proyecto
   ```
 
-# 6. Reglas de programación
+# 6. Reglas de Programación
 
+## 6.1. Rutas
+* Toda ruta debe estar asociada a una vista en ´views.py´.
+* Las rutas deben definirse en ´urls.py´ dentro de cada aplicación y ser incluidas en ´urls.py´ del proyecto principal.
+* Se deben usar ´path()´.
+* Todas las URLs deben ser nombradas ´name="index"´ para facilitar la redirección.
+
+## 6.2. Views
+* Cada vista debe manejar errores y excepciones correctamente con ´try-except´.
+* Se debe usar Class-Based Views (CBV).
+* Todas las vistas deben retornar una respuesta válida.
+
+## 6.3 Modelos
+* Todas las tablas deben tener una clave primaria.
+* Relaciones ´ForeignKey´ y ´ManyToManyField´ deben especificar ´on_delete´ y ´related_name´.
+
+## 6.4. Templates
+* Todas las vistas deben extender de ´base.html´.
+* Los templates deben estar organizados en carpetas con el nombre de la aplicación ´templates/nombre_app/´.
+* No se deben incluir consultas a la base de datos en los templates, solo variables pasadas desde las vistas.
+* Los archivos estáticos (CSS, JS, IMG) deben estar en la carpeta ´static/´ y ser referenciados con ´{% static %}´.
+
+## 6.5. Forms
+* Se deben usar ´forms.ModelForm´ cuando se trabaje con modelos.
+* Se debe manejar la protección CSRF en todos los formularios ´({% csrf_token %})´.
+
+## 6.6. Admin Panel
+* Cada modelo debe registrarse en ´admin.py´ con ´admin.site.register()´.
+* Definir permisos de usuario adecuados ´is_staff´, ´is_superuser´ para proteger datos sensibles.
