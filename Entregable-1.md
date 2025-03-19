@@ -133,17 +133,17 @@ mi_proyecto/
 
 ## 5.5. Mejores prácticas en Django
 ### Modelos
-- Usa `snake_case` para nombres de campos.
+- Usa `upper_case` para nombres de campos.
 - Define `__str__` para una representación legible.
 
    ```python
-  class Post(models.Model):
-    title = models.CharField(max_length=255)
-    content = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
+  class User(models.Model):
+    fullName = models.CharField(max_length=255)
+    fullLastName = models.CharField(max_length=255)
+    phoneNumber = models.CharField(max_length=12)
 
     def __str__(self):
-        return self.title
+        return f"{self.fullName} + {self.fullLastName}"
    ```
    ### Views
 - Usa Class-Based Views (CBVs) cuando sea posible.
