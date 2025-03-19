@@ -38,9 +38,7 @@ El alcance del proyecto incluye las siguientes actividades y entregables:
   - Promoción de prácticas comerciales justas y sostenibles.
 
 # 3. Diagrama de Clases
-<Desarrolle el diagrama de clases del proyecto – este diagrama de clases se 
-enfocará en el dominio de la aplicación (elementos del negocio). Enfóquese en los 
-modelos, olvídese de los controladores, u otras clases adicionales programadas.> 
+![AgroMerc Diagram drawio](https://github.com/user-attachments/assets/af274cc8-9537-4ef9-950f-88a5eaa922d9)
 
 # 4. Diagrama de Arquitectura
 ![Arquitectura MVT drawio (2)](https://github.com/user-attachments/assets/9ebcd594-ae0a-4856-8e86-e8faa015a3e2)
