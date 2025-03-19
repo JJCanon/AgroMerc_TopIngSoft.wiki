@@ -150,7 +150,7 @@ mi_proyecto/
 - Mantén la lógica de negocio fuera de las vistas.
 
    ```python
-      from django.views.generic import ListView
+  from django.views.generic import ListView
   from .models import Post
 
   class PostListView(ListView):
@@ -199,30 +199,103 @@ docs: Actualizar documentación del proyecto
 # 6. Reglas de Programación
 
 ## 6.1. Rutas
-* Toda ruta debe estar asociada a una vista en ´views.py´.
-* Las rutas deben definirse en ´urls.py´ dentro de cada aplicación y ser incluidas en ´urls.py´ del proyecto principal.
-* Se deben usar ´path()´.
-* Todas las URLs deben ser nombradas ´name="index"´ para facilitar la redirección.
+* Toda ruta debe estar asociada a una vista en `views.py`.
+* Las rutas deben definirse en ´urls.py´ dentro de cada aplicación y ser incluidas en `urls.py` del proyecto principal.
+* Se deben usar `path()`.
+* Todas las URLs deben ser nombradas `name="index"` para facilitar la redirección.
 
 ## 6.2. Views
-* Cada vista debe manejar errores y excepciones correctamente con ´try-except´.
+* Cada vista debe manejar errores y excepciones correctamente con `try-except`.
 * Se debe usar Class-Based Views (CBV).
 * Todas las vistas deben retornar una respuesta válida.
 
 ## 6.3 Modelos
 * Todas las tablas deben tener una clave primaria.
-* Relaciones ´ForeignKey´ y ´ManyToManyField´ deben especificar ´on_delete´ y ´related_name´.
+* Relaciones `ForeignKey` y `ManyToManyField` deben especificar `on_delete` y `related_name`.
 
 ## 6.4. Templates
-* Todas las vistas deben extender de ´base.html´.
-* Los templates deben estar organizados en carpetas con el nombre de la aplicación ´templates/nombre_app/´.
+* Todas las vistas deben extender de `base.html`.
+* Los templates deben estar organizados en carpetas con el nombre de la aplicación `templates/nombre_app/`.
 * No se deben incluir consultas a la base de datos en los templates, solo variables pasadas desde las vistas.
-* Los archivos estáticos (CSS, JS, IMG) deben estar en la carpeta ´static/´ y ser referenciados con ´{% static %}´.
+* Los archivos estáticos (CSS, JS, IMG) deben estar en la carpeta `static/` y ser referenciados con `{% load static %}`.
 
 ## 6.5. Forms
 * Se deben usar ´forms.ModelForm´ cuando se trabaje con modelos.
-* Se debe manejar la protección CSRF en todos los formularios ´({% csrf_token %})´.
+* Se debe manejar la protección CSRF en todos los formularios `{% csrf_token %}`.
 
 ## 6.6. Admin Panel
-* Cada modelo debe registrarse en ´admin.py´ con ´admin.site.register()´.
-* Definir permisos de usuario adecuados ´is_staff´, ´is_superuser´ para proteger datos sensibles.
+
+* Definir permisos de usuario adecuados `is_staff`, `is_superuser` o los definidos en el modelo para proteger datos sensibles.
+
+# 7. Funciones intersantes
+
+## 7.1. Registro de usuarios
+Archivo `views.py` de la carpeta `AgroMercApp` entre las líneas 17 y 25.
+```python
+class SignUpView(CreateView):
+    model = UserModel
+    form_class = UserSignUpForm
+    template_name = 'pages/session/signUp.html'
+    success_url = reverse_lazy('signIn')
+    
+    def form_valid(self, form):
+        messages.success(self.request, 'Usuario registrado correctamente')
+        return super().form_valid(form)
+```
+## 7.2. Inicio de sesión
+Archivo `views.py` de la carpeta `AgroMercApp` entre las líneas 28 y 31.
+```python
+class SignInView(LoginView):
+    template_name = 'pages/session/signIn.html'
+    form_class = UserSignInForm
+    success_url = reverse_lazy('home')
+```
+
+## 7.3. Buscar producto por nombre
+Archivo `views.py` de la carpeta `AgroMercApp` entre las líneas 101 y 115.
+```python
+class SearchProductView(LoginRequiredMixin, ListView):
+    model = ProductModel
+    template_name = 'pages/store/home.html'  
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        query = self.request.GET.get('q', '')
+        if query:
+            return ProductModel.objects.filter(productName__icontains=query)
+        return ProductModel.objects.all()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['search_query'] = self.request.GET.get('q', '') 
+        return context
+```
+
+Archivo `home.html` de la carpeta `templates/pages` ente las líneas 25 y 34.
+```html
+<div class="row mt-3">
+    <div class="col-md-6 offset-md-3">
+        <form method="GET" action="{% url 'searchProduct' %}">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Buscar producto..." value="{{ request.GET.q }}">
+                <button class="btn btn-primary" type="submit">Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+```
+## 7.4. Clave cifrada
+Archivo `models.py` de la carpeta `AgroMercApp` entre las líneas 3 y 10 gracias a `UserCreationForm`.
+```python
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+
+class UserSignUpForm(UserCreationForm):
+    class Meta:
+        model = UserModel
+        fields = ['username', 'email', 'password1', 'password2', 'fullname', 'fullLastName', 'idNumber', 'phoneNumber', 'userType']
+```
+# 8. Pantallazos
+![image](https://github.com/user-attachments/assets/f8c51228-eb48-490e-bd09-d63593ed71b6)
+![image](https://github.com/user-attachments/assets/41b8ab73-7a58-49c7-b05b-5077d313ca42)
+![image](https://github.com/user-attachments/assets/a2296bd6-6326-48db-b54f-c94264f083bc)
+![image](https://github.com/user-attachments/assets/637fb299-d841-4e6d-a0a6-32dc011c2b77)
