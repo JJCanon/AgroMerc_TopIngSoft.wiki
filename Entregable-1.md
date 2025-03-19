@@ -43,9 +43,7 @@ enfocará en el dominio de la aplicación (elementos del negocio). Enfóquese en
 modelos, olvídese de los controladores, u otras clases adicionales programadas.> 
 
 # 4. Diagrama de Arquitectura
-<Desarrolle un diagrama de la arquitectura MVT del proyecto, enfóquese en la 
-relación entre los clientes y el servidor, y especifique claramente las capas MVT en 
-el diagrama.> 
+![Arquitectura MVT drawio (2)](https://github.com/user-attachments/assets/9ebcd594-ae0a-4856-8e86-e8faa015a3e2)
 
 # 5. Guía de Estilo de Programación
 
